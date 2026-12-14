@@ -15,5 +15,5 @@
 window.AIRIS_CONFIG = {
   whatsapp: "201035103567",
   phoneDisplay: "01035103567",
-  email: "airishvac@gmail.com"
+  email: "info@airis-eg.com"
 };
