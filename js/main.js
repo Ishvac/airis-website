@@ -244,6 +244,8 @@
     phoneEl.textContent = cfg.phoneDisplay;
     phoneEl.href = 'tel:' + String(cfg.phoneDisplay).replace(/[^\d+]/g, '');
     $('rowPhone').hidden = false;
+    var hp = $('hdrPhone');
+    if (hp) { hp.textContent = cfg.phoneDisplay; hp.href = phoneEl.href; hp.hidden = false; }
   }
 
   var emailAddr = String(cfg.email || '').trim();
