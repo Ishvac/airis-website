@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airis-eg.com/sitemap.xml

@@ -63,7 +63,6 @@
     for (var i = 0; i < SIZES.length; i++) { if (SIZES[i] >= btu) { pick = SIZES[i]; break; } }
     return { btu: btu, tr: btu / 12000, kw: btu * 0.000293071, pick: pick };
   }
-  window.__airisCalc = estimate; // exposed for testing
 
   var calcEls = {
     area: $('c-area'), range: $('c-area-r'), height: $('c-height'), people: $('c-people'),
