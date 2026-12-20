@@ -23,4 +23,5 @@ Drop three photos here with exactly these names. The site shows them automatical
 | `vrf.jpg` | بطاقة VRF / VRF card |
 | `concealed.jpg` | بطاقة الكونسيلد (الصورة الحالية وحدة كاسيت سقفية، يفضّل استبدالها بصورة كونسيلد حقيقية) / Concealed card (currently a ceiling cassette; swap for a true concealed unit) |
 | `ducted.jpg` | بطاقة الدكت / Ducted card |
-| `drawings-helmet.jpg`, `ductwork-install.jpg`, `insulated-pipes.jpg`, `team-plant-room.jpg`, `wall-split-airflow.jpg`, `living-wall-split.jpg` | معرض الصور أسفل الخدمات / gallery under Services |
+| `wall-split-airflow.jpg` | بطاقة السبليت / Split card |
+| `drawings-helmet.jpg`, `ductwork-install.jpg`, `insulated-pipes.jpg`, `team-plant-room.jpg`, `living-wall-split.jpg` | غير مستخدمة حالياً / not used on the page now |

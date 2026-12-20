@@ -59,6 +59,6 @@ In **Settings > Pages > Custom domain** enter the domain, then update the `og:im
 - The 3D air-conditioning unit is built from CSS 3D boxes plus a small canvas for the airflow. No Three.js: no library to download, so the page stays light (about 80 KB without fonts and photos).
 - The area calculator is a rule of thumb (BTU/h per m2 by type of space, adjusted for ceiling height, sun exposure and extra people). The rates are in `js/main.js` (`RATE`, `PERSON_AREA`, `SUN`). Have an engineer review them before relying on the numbers with clients.
 - Motion is reduced automatically for visitors who ask their device for reduced motion.
-- The "Fire systems" row is marked "Coming soon". Edit `svc4_*` in `js/i18n.js` (and the Arabic text in
-  `index.html`) when the service is active.
+- Fire systems are not listed on the site (the "Coming soon" row was removed on 2026-12-19). To bring them back, add the service text in `js/i18n.js` and `index.html`, plus a form option.
+- The Systems section has four cards (split, VRF, concealed, ducted) in a two-column grid.
 - Hero temperatures (38 outside, 24 inside) are an illustration, not a performance claim.
