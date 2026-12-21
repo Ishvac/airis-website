@@ -832,3 +832,16 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   .sys-card { transition: none; transform: none !important; }
   .btn { transition: none; }
 }
+
+/* ---------- Social links ---------- */
+.social-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block-start: 1rem; }
+.social-links[hidden], .social-link[hidden] { display: none; }
+.social-link {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem;
+  border: 1.5px solid var(--navy); border-radius: 999px;
+  color: var(--navy); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+}
+.social-link:hover { background: var(--navy); color: #fff; }
+.site-footer .social-links { margin: 0; }
+.site-footer .social-link { border-color: currentColor; color: inherit; }
+.site-footer .social-link:hover { background: var(--cyan); color: var(--navy-ink); border-color: var(--cyan); }

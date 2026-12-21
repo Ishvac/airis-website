@@ -6,6 +6,10 @@
                 Company WhatsApp number in international format, digits only. Egypt example: 201012345678
   phoneDisplay: (اختياري) رقم التليفون كما تريد أن يظهر للزوار. اتركه فارغاً لإخفائه.
                 (optional) Phone number shown to visitors. Leave empty to hide it.
+  instagram:    (اختياري) رابط حساب إنستجرام الكامل، يبدأ بـ https://. اتركه فارغاً لإخفاء الأيقونة.
+                (optional) Full Instagram profile URL starting with https://. Leave empty to hide the link.
+  facebook:     (اختياري) رابط صفحة فيسبوك الكامل، يبدأ بـ https://. اتركه فارغاً لإخفاء الأيقونة.
+                (optional) Full Facebook page URL starting with https://. Leave empty to hide the link.
   email:        (اختياري) البريد الإلكتروني الذي يظهر للزوار. اتركه فارغاً لإخفائه.
                 (optional) Email address shown to visitors. Leave empty to hide it.
 
@@ -14,6 +18,8 @@
 */
 window.AIRIS_CONFIG = {
   whatsapp: "201035103567",
-  phoneDisplay: "01035103567",
-  email: "info@airis-eg.com"
+  phoneDisplay: "",
+  email: "info@airis-eg.com",
+  instagram: "",
+  facebook: ""
 };

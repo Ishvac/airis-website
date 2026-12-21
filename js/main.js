@@ -247,6 +247,21 @@
     if (hp) { hp.textContent = cfg.phoneDisplay; hp.href = phoneEl.href; hp.hidden = false; }
   }
 
+  function socialUrl(value, hosts) {
+    try {
+      var u = new URL(String(value || '').trim());
+      var h = u.hostname.replace(/^www\./, '').replace(/^m\./, '');
+      return u.protocol === 'https:' && hosts.indexOf(h) !== -1 ? u.href : '';
+    } catch (e) { return ''; }
+  }
+  var IG = socialUrl(cfg.instagram, ['instagram.com']);
+  var FB = socialUrl(cfg.facebook, ['facebook.com', 'fb.com']);
+  [['js-instagram', IG], ['js-facebook', FB]].forEach(function (pair) {
+    Array.prototype.forEach.call(document.querySelectorAll('.' + pair[0]), function (a) {
+      if (pair[1]) { a.href = pair[1]; a.hidden = false; a.parentNode.hidden = false; }
+    });
+  });
+
   var emailAddr = String(cfg.email || '').trim();
   var EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(emailAddr) ? emailAddr : '';
   function mailLink(subject, body) {
