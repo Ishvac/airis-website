@@ -18,8 +18,8 @@
 */
 window.AIRIS_CONFIG = {
   whatsapp: "201035103567",
-  phoneDisplay: "",
+  phoneDisplay: "01035103567",
   email: "info@airis-eg.com",
-  instagram: "",
-  facebook: ""
+  instagram: "https://www.instagram.com/airishvac",
+  facebook: "https://www.facebook.com/share/1G19JHznAA/"
 };
