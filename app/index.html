@@ -86,15 +86,15 @@ const avatar=n=>`<div class="av">${esc(String(n||'?').trim().slice(0,1).toUpperC
 function calc(h,lines){const direct=lines.reduce((s,l)=>s+l.qty*l.unit_cost,0);const cost=direct*(1+(+h.overhead+ +h.risk+ +h.financing)/100);const net=cost/(1-h.margin/100);const vat=net*h.vat/100;return{direct,cost,net,vat,total:net+vat,profit:net-cost,factor:direct?net/direct:0}}
 const opts=(a,v,empty)=>(empty?`<option value="">${empty}</option>`:'')+a.map(x=>{const[id,n]=Array.isArray(x)?x:[x,x];return`<option value="${esc(id)}" ${String(id)===String(v)?'selected':''}>${esc(n)}</option>`}).join('');
 function field([k,label,type,o],r){const v=r[k]??'';if(type==='select')return`<label>${label}<select name="${k}">${opts(o.list,v,o.empty)}</select></label>`;return`<label>${label}<input name="${k}" type="${type||'text'}" step="any" value="${esc(v)}" ${o?.req?'required':''}></label>`}
-function form(table,heading,fields,row,done,canDelete=true){title(heading);paint(`<form class="card" id="f">${fields.map(f=>field(f,row)).join('')}<button class="b wide">Save</button><div class="row" style="margin-top:12px"><button type="button" class="b s" id="c">Back</button>${row.id&&canDelete?'<button type="button" class="x" id="d">Delete</button>':''}</div></form>`);
+function form(table,heading,fields,row,done,canDelete=true){title(heading);paint(`<form class="card" id="f">${fields.map(f=>field(f,row)).join('')}<button class="b wide">Save</button><button type="button" class="b s wide" id="c" style="margin-top:8px">Back</button>${row.id&&canDelete?'<button type="button" class="b wide" id="d" style="margin-top:8px;background:var(--bad);border-color:var(--bad)">Delete</button>':''}</form>`);
 $('#c').onclick=done;$('#f').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k in d)if(d[k]==='')d[k]=null;await q(row.id?db.from(table).update(d).eq('id',row.id):db.from(table).insert(d));toast('Saved');done()};
 if($('#d'))$('#d').onclick=async()=>{if(!ask('Delete this record?'))return;const{error}=await db.from(table).delete().eq('id',row.id);if(error)return say('Cannot delete: other records are linked to it.');toast('Deleted');done()}}
-function list(heading,rows,card,add,open,filters){title(heading);let pick=0;
+function list(heading,rows,card,add,open,filters,remove){title(heading);let pick=0;
 paint(`<div class="card"><input id="find" placeholder="Search" style="margin:0"></div>${filters?`<div class="chips">${filters.map(([n],i)=>`<button data-f="${i}">${n}</button>`).join('')}</div>`:''}<div id="l"></div><button class="fab" id="add" aria-label="Add">+</button>`);
 const draw=()=>{const w=$('#find').value.toLowerCase().split(/\s+/);const f=rows.filter(r=>{if(filters&&!filters[pick][1](r))return false;const s=card(r).replace(/<[^>]*>/g,' ').toLowerCase();return w.every(x=>s.includes(x))});
 $('#l').innerHTML=f.map(r=>`<div class="card tap" data-id="${r.id}">${card(r)}</div>`).join('')||'<div class="card empty">Nothing here yet. Tap + to add.</div>';
 m.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===pick));
-$('#l').querySelectorAll('[data-id]').forEach(e=>e.onclick=ev=>{if(!ev.target.closest('a'))open(rows.find(r=>r.id==e.dataset.id))})};
+$('#l').querySelectorAll('[data-id]').forEach(e=>e.onclick=ev=>{const rm=ev.target.closest('[data-rm]');if(rm)remove(rows.find(r=>r.id==rm.dataset.rm));else if(!ev.target.closest('a'))open(rows.find(r=>r.id==e.dataset.id))})};
 $('#find').oninput=draw;bind('[data-f]',d=>{pick=+d.f;draw()});$('#add').onclick=add;draw()}
 const names=a=>Object.fromEntries(a.map(x=>[x.id,x.name]));
 async function crud(table,heading,one,fields,card,defaults,self,order='id',filters){const rows=await all(table,order,order!=='id');list(heading,rows,card,()=>form(table,'New '+one,fields,{...defaults},self),r=>form(table,'Edit '+one,fields,r,self),filters)}
@@ -108,9 +108,10 @@ const GROUPS=[['AC units',['Split','Concealed / Ducted','Cassette','Floor standi
 const CATS=GROUPS.flatMap(g=>g[1]);
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true});
 const brandOf=r=>(r.name.match(/\b(Carrier|Midea|Haier)\b/)||[])[1];
-const itemCard=r=>`<div class="row"><div class="grow">${esc(r.name)}<br><small>${esc(r.source)}</small></div><div class="end">${r.cost==null?'<span class="chip amb">Needs price</span>':`<b>${egp(r.cost)}</b><br><small>per ${esc(r.unit)}</small>`}</div></div>`;
+const itemCard=r=>`<div class="row"><div class="grow">${esc(r.name)}<br><small>${esc(r.source)}</small></div><div class="end">${r.cost==null?'<span class="chip amb">Needs price</span>':`<b>${egp(r.cost)}</b><br><small>per ${esc(r.unit)}</small>`}</div></div><div style="text-align:end"><button class="x" data-rm="${r.id}" style="padding:6px 0 0">Delete</button></div>`;
 const itemFields=()=>[['name','Item','text',{req:1}],['category','Category','select',{list:CATS}],['kind','Type','select',{list:pairs(['معدة','خامة','مصنعية'])}],['unit','Unit','text',{req:1}],['cost','Your cost (EGP)','number'],['vat_included','Price includes VAT?','select',{list:[['false','No / not sure'],['true','Yes']]}],['source','Source'],['priced_on','Price date','date']];
 const newItem=cat=>({category:cat,kind:GROUPS[0][1].includes(cat)?'معدة':GROUPS[1][1].includes(cat)?'خامة':'مصنعية',unit:'pcs'});
+async function removeItem(r,done){if(!confirm(tr('Delete this record?')+'\n'+r.name))return;await q(db.from('items').delete().eq('id',r.id));toast('Deleted');done()}
 const views={
 async home(){const[qs,ls,v,c,mo,cs]=await Promise.all(['quotes','quote_lines','visits','contracts','money','clients'].map(t=>all(t)));const cl=names(cs);title('Dashboard');
 const won=qs.filter(x=>x.status==='مقبول'),open=qs.filter(x=>x.status==='مرسل');const sum=a=>a.reduce((s,x)=>s+calc(x,ls.filter(l=>l.quote_id===x.id)).total,0);
@@ -138,12 +139,12 @@ const draw=()=>{const w=$('#find').value.toLowerCase().split(/\s+/).filter(Boole
 if(!w.length){$('#l').innerHTML=GROUPS.map(([g,cs])=>`<h2>${g}</h2><div class="g">${cs.filter(c=>c!=='Other'||rows.some(r=>r.category===c)).map(tile).join('')}</div>`).join('');bind('[data-c]',d=>go('cat:'+d.c));return}
 const f=rows.filter(r=>w.every(x=>(r.name+' '+r.category+' '+tr(r.category)).toLowerCase().includes(x)));
 $('#l').innerHTML=f.slice(0,60).map(r=>`<div class="card tap" data-id="${r.id}"><span class="chip">${r.category}</span>${itemCard(r)}</div>`).join('')||'<div class="card empty">No priced item matches.</div>';
-bind('[data-id]',d=>form('items','Edit item',itemFields(),rows.find(r=>r.id==d.id),views.items))};
+$('#l').querySelectorAll('[data-id]').forEach(e=>e.onclick=ev=>{const r=rows.find(x=>x.id==e.dataset.id);if(ev.target.closest('[data-rm]'))removeItem(r,views.items);else form('items','Edit item',itemFields(),r,views.items)})};
 $('#find').oninput=draw;$('#add').onclick=()=>form('items','New item',itemFields(),newItem('Split'),views.items);draw()},
 async cat(c){const rows=(await all('items')).filter(r=>r.category===c).sort(byName),self=()=>views.cat(c);
 const brands=[...new Set(rows.map(brandOf).filter(Boolean))].sort();
 const filters=rows.length?[['All',()=>true],...brands.map(b=>[b,r=>brandOf(r)===b]),...(rows.some(r=>r.cost==null)?[['Needs price',r=>r.cost==null]]:[])]:null;
-list(c,rows,itemCard,()=>form('items','New item',itemFields(),newItem(c),self),r=>form('items','Edit item',itemFields(),r,self),filters)},
+list(c,rows,itemCard,()=>form('items','New item',itemFields(),newItem(c),self),r=>form('items','Edit item',itemFields(),r,self),filters,r=>removeItem(r,self))},
 async technicians(){await crud('technicians','Technicians','technician',[['name','Name','text',{req:1}],['phone','Phone','tel']],r=>`<div class="row">${avatar(r.name)}<div class="grow"><b>${esc(r.name)}</b><br><small>${esc(r.phone)}</small></div></div>${contact(r.phone)}`,{},views.technicians)},
 async settings(){const s=(await all('settings'))[0];const f=[['margin','Profit margin %'],['min_margin','Minimum margin %'],['overhead','Site overhead %'],['risk','Risk %'],['financing','Financing %'],['vat','VAT %'],['validity_days','Quote validity (days)'],['advance','Advance payment %']].map(([k,l])=>[k,l,'number',{req:1}]);form('settings','Pricing settings',f,s,()=>history.back(),false)}
 };
