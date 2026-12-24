@@ -49,6 +49,7 @@ const AR={'Dashboard':'الرئيسية','Home':'الرئيسية','Clients':'ا
 'Split':'سبليت','Concealed / Ducted':'كونسيلد / دكت','Cassette':'كاسيت','Floor standing':'فري ستاند','Package':'باكدج','VRF':'VRF','Chilled water':'شيلد ووتر','Air curtains':'ستائر هوائية','Fans':'مراوح وتهوية','Refrigerant':'فريون','Copper pipes':'مواسير نحاس','Drain pipes':'مواسير صرف','Electrical':'كهربا','Ducts & grilles':'دكت وجريلات','Supports & consumables':'حوامل ومستهلكات','Installation labor':'مصنعية تركيب','Piping & site work':'تأسيس وأعمال موقع','Service & maintenance':'صيانة ومعاينة','Other':'أخرى',
 'AC units':'أجهزة التكييف','Materials':'الخامات','Labor & services':'المصنعيات والشغل','Category':'القسم','Search all items':'دور في كل الأصناف',
 '+ Installation kit':'+ طقم تركيب','Installation kit':'طقم تركيب','Split unit':'التكييف','Number of units':'عدد الأجهزة','Copper metres per unit':'متر النحاس لكل جهاز','Drain metres per unit':'متر الصرف لكل جهاز','Price':'السعر','Add to quote':'ضيف للعرض','Add the unit itself':'ضيف الجهاز نفسه','No priced split units yet.':'مفيش سبليت متسعر.','Lines without a price will not be added: ':'البنود اللي من غير سعر مش هتتضاف: ','Pipe sizes follow Carrier data for hi-wall units. Check the unit manual.':'مقاسات المواسير من بيانات Carrier للسبليت الحائطي. راجع كتالوج الجهاز.',
+'Website requests':'طلبات الموقع','Add as client + visit':'ضيف كعميل وزيارة','Dismiss':'تجاهل','Dismiss this request?':'تتجاهل الطلب ده؟','Central AC / VRF':'مركزي / VRF','Concealed':'كونسيلد','Ductwork':'دكت وعزل','Annual contract':'عقد صيانة سنوي',
 'Add a client first':'ضيف عميل الأول','You need at least one client.':'محتاج عميل واحد على الأقل.','Add client':'إضافة عميل','Project':'المشروع','Villa, Sheikh Zayed':'فيلا، الشيخ زايد','Start quote':'ابدأ العرض','Margin %':'هامش الربح %','Items':'البنود','Search: carrier 18 ducted':'دور على صنف: carrier 18 ducted','+ Custom line':'+ بند يدوي','No priced item matches.':'مفيش صنف متسعر بالاسم ده.','Remove':'حذف','Qty':'الكمية',
 '⚠ This supplier price already includes VAT and the quote adds VAT again. Check with your accountant.':'⚠ سعر المورد ده شامل الضريبة، والعرض بيضيف ضريبة تاني. راجعه مع المحاسب.','Summary':'الملخص','Total cost':'تكلفتك الكلية','Your profit':'ربحك','Before VAT':'قبل الضريبة','Total':'الإجمالي','PDF / Print':'PDF / طباعة','Send summary on WhatsApp':'ابعت الملخص واتساب','Delete quote':'حذف العرض',
 'Integrated HVAC Solutions':'حلول التكييف المتكاملة','Unit price':'سعر الوحدة','Amount':'الإجمالي',
@@ -77,6 +78,26 @@ const en=v=>EN[v]||v, pairs=a=>a.map(x=>[x,en(x)]);
 const TONE={'مقبول':'ok','تمت':'ok','مرفوض':'bad','ملغية':'bad','مرسل':'amb','مطلوبة':'amb'};
 const chip=v=>`<span class="chip ${TONE[v]||''}">${esc(en(v))}</span>`;
 const I={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',clients:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-1.5-5-4-5.5"/>',quotes:'<path d="M6 2h9l4 4v16H6zM9 11h7M9 15h7M9 7h3"/>',visits:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',money:'<rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.8"/>',items:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',contracts:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/>',technicians:'<path d="M14 6a4 4 0 005 5l-9 9a2.800 2.800 0 01-4-4l9-9zM14 6l3-3"/>',settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+Object.assign(I,{
+'Split':'<rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 10h12M8 16l-1 3M12 16v3M16 16l1 3"/>',
+'Concealed / Ducted':'<path d="M3 5h18v6H3zM6 11v3h12v-3M8 17v2M12 17v3M16 17v2"/>',
+'Cassette':'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM12 4v3M12 17v3M4 12h3M17 12h3"/>',
+'Floor standing':'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 6h4M10 9h4M10 17h4"/>',
+'Package':'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="8" cy="12.5" r="3.5"/><path d="M14 10h5M14 13h5M14 16h5"/>',
+'VRF':'<rect x="5" y="2" width="14" height="10" rx="2"/><circle cx="12" cy="7" r="3"/><path d="M12 12v3M5 18h14M5 18v2M12 15v5M19 18v2"/>',
+'Chilled water':'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11zM9 15a3 3 0 003 3"/>',
+'Air curtains':'<path d="M3 4h18v4H3zM6 11v8M10 11v10M14 11v10M18 11v8"/>',
+'Fans':'<circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4 0-7 3-7s2 5-3 7M14 12c4-1 7 0 7 3s-5 2-7-3M12 14c1 4 0 7-3 7s-2-5 3-7M10 12c-4 1-7 0-7-3s5-2 7 3"/>',
+'Refrigerant':'<path d="M9 2h6M12 2v4M8 6h8a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2zM12 11v6M9.500 12.500l5 3M14.500 12.500l-5 3"/>',
+'Copper pipes':'<path d="M3 7h9a5 5 0 015 5v9M3 11h9a1 1 0 011 1v9M3 5v8M11 21h8"/>',
+'Drain pipes':'<path d="M4 4v6a4 4 0 004 4h8M4 4h5M14 11v6M12 20h.01M17 19h.01"/>',
+'Electrical':'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+'Ducts & grilles':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h10"/>',
+'Supports & consumables':'<path d="M4 3v18M4 8h16M4 8l10 10M20 8v4"/>',
+'Installation labor':I.technicians,
+'Piping & site work':'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
+'Service & maintenance':I.contracts,
+'Other':I.items});
 const ico=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 const title=t=>{$('#title').textContent=tr(t);$('#bk').hidden=here==='home'&&t==='Dashboard';scrollTo(0,0)};
 function paint(html){m.style.animation='none';m.innerHTML=html;m.offsetHeight;m.style.animation=''}
@@ -119,9 +140,17 @@ const inn=mo.filter(x=>x.direction==='تحصيل').reduce((s,x)=>s+ +x.amount,0)
 const soon=new Date(Date.now()+14*864e5).toLocaleDateString('en-CA');
 const box=(t,n,s,cls='')=>`<div class="card"><small>${t}</small><div class="big ${cls}">${n}</div><small>${s}</small></div>`;
 const due=[...v.filter(x=>x.status==='مطلوبة').map(x=>[x.on_date,en(x.kind),x.client_id]),...c.filter(x=>x.next_visit&&x.next_visit<=soon).map(x=>[x.next_visit,'Contract visit',x.client_id])].sort();
+const reqs=(await all('requests')).filter(r=>r.status==='new');
+const SV={split:'Split',central:'Central AC / VRF',concealed:'Concealed',ducts:'Ductwork',curtains:'Air curtains',amc:'Annual contract',other:'Other'};
+const reqHtml=reqs.length?`<h2>Website requests</h2>`+reqs.map(r=>`<div class="card"><div class="row">${avatar(r.name)}<div class="grow"><b>${esc(r.name)}</b><br><small>${esc(SV[r.service]||r.service)} · ${esc(r.area)}</small><br><small>${esc(r.phone)}</small></div><span class="chip amb">${nice(new Date(r.created_at).toLocaleDateString('en-CA'))}</span></div>${contact(r.phone)}<button class="b wide" data-take="${r.id}" style="margin-top:8px">Add as client + visit</button><div style="text-align:end"><button class="x" data-drop="${r.id}" style="padding:10px 0 0">Dismiss</button></div></div>`).join(''):'';
 paint(`<div class="g">${box('Waiting for reply',egp(sum(open)),open.length+' quotes','amb')}${box('Accepted',egp(sum(won)),won.length+' quotes','cy')}${box('Collected',egp(inn),'all time','ok')}${box('Spent',egp(outn),'all time','bad')}</div>
-<div class="q">${[['quote','quotes','Quote'],['client','clients','Client'],['visit','visits','Visit'],['pay','money','Money']].map(([a,i,t])=>`<button data-a="${a}">${ico(i)}+ ${t}</button>`).join('')}</div><h2>Up next</h2>`+
+<div class="q">${[['quote','quotes','Quote'],['client','clients','Client'],['visit','visits','Visit'],['pay','money','Money']].map(([a,i,t])=>`<button data-a="${a}">${ico(i)}+ ${t}</button>`).join('')}</div>${reqHtml}<h2>Up next</h2>`+
 (due.map(([d,k,id])=>`<div class="card row">${avatar(cl[id])}<div class="grow"><b>${esc(cl[id])}</b><br><small>${esc(k)}</small></div><span class="chip ${d<today()?'bad':d===today()?'amb':''}">${d===today()?'Today':nice(d)}</span></div>`).join('')||'<div class="card empty">No visits scheduled.</div>'));
+const close=id=>q(db.from('requests').update({status:'done'}).eq('id',id));
+bind('[data-drop]',async d=>{if(confirm('Dismiss this request?')){await close(d.drop);go('home')}});
+bind('[data-take]',async(d,btn)=>{btn.disabled=true;const r=reqs.find(x=>x.id==d.take);const same=cs.find(x=>waNumber(x.phone)===waNumber(r.phone));
+const client=same||await q(db.from('clients').insert({name:r.name,phone:r.phone,area:r.area,notes:'Website request'}).select().single());
+await q(db.from('visits').insert({client_id:client.id,kind:'معاينة',on_date:r.preferred_date||today(),notes:SV[r.service]||r.service}));await close(r.id);toast('Added');go('home')});
 bind('[data-a]',async({a})=>{const back=()=>go('home');if(a==='quote')return newQuote();if(a==='client')return form('clients','New client',CLIENT,{},back);if(!cs.length)return needClient();
 if(a==='visit')form('visits','New visit',visitFields(cs,await all('technicians')),{on_date:today()},back);else form('money','New entry',moneyFields(qs,cl),{on_date:today()},back)})},
 async clients(){await crud('clients','Clients','client',CLIENT,r=>`<div class="row">${avatar(r.name)}<div class="grow"><b>${esc(r.name)}</b><br><small>${esc(r.phone)} ${r.area?'· '+esc(r.area):''}</small></div></div>${contact(r.phone)}`,{},views.clients)},
@@ -134,7 +163,7 @@ async contracts(){const cs=await all('clients');if(!cs.length)return needClient(
 async money(){const[qs,cs]=await Promise.all([all('quotes'),all('clients')]);const cl=names(cs),n=Object.fromEntries(qs.map(x=>[x.id,`Q-${x.id} ${cl[x.client_id]}`]));await crud('money','Money','entry',moneyFields(qs,cl),r=>`<div class="row"><div class="grow"><b>${esc(en(r.direction))}</b><br><small>${esc(n[r.quote_id]||'General')} ${esc(r.notes)}</small></div><div class="end"><b class="${r.direction==='تحصيل'?'ok':'bad'}">${r.direction==='تحصيل'?'+':'−'} ${egp(r.amount)}</b><br><small>${nice(r.on_date)}</small></div></div>`,{on_date:today()},views.money,'on_date')},
 async items(){const rows=(await all('items')).sort(byName);title('Price list');
 paint(`<div class="card"><input id="find" placeholder="Search all items" style="margin:0"></div><div id="l"></div><button class="fab" id="add" aria-label="Add">+</button>`);
-const tile=c=>{const x=rows.filter(r=>r.category===c),need=x.filter(r=>r.cost==null).length;return`<div class="card tap" data-c="${c}" style="margin:0"><b>${c}</b><br><small>${x.length} items</small>${need?`<br><span class="chip amb">${need} need price</span>`:''}</div>`};
+const tile=c=>{const x=rows.filter(r=>r.category===c),need=x.filter(r=>r.cost==null).length;return`<div class="card tap" data-c="${c}" style="margin:0"><div class="av" style="margin-bottom:10px">${ico(c)}</div><b>${c}</b><br><small>${x.length} items</small>${need?`<br><span class="chip amb">${need} need price</span>`:''}</div>`};
 const draw=()=>{const w=$('#find').value.toLowerCase().split(/\s+/).filter(Boolean);
 if(!w.length){$('#l').innerHTML=GROUPS.map(([g,cs])=>`<h2>${g}</h2><div class="g">${cs.filter(c=>c!=='Other'||rows.some(r=>r.category===c)).map(tile).join('')}</div>`).join('');bind('[data-c]',d=>go('cat:'+d.c));return}
 const f=rows.filter(r=>w.every(x=>(r.name+' '+r.category+' '+tr(r.category)).toLowerCase().includes(x)));

@@ -696,6 +696,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .contact-line:hover { text-decoration: underline; }
 [dir="rtl"] .contact-line { text-align: right; }
 .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.form-actions .btn-send { grid-column: 1 / -1; }
 @media (max-width: 520px) { .form-actions { grid-template-columns: 1fr; } }
 
 .form { padding: clamp(1.25rem, 3vw, 2rem); background: #fff; border: 1px solid var(--line); border-radius: 16px; }

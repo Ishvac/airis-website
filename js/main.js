@@ -315,12 +315,30 @@
     ].join('\n');
   }
 
+  /* Saves the request to the company app. The key is a public one: visitors can only add a request, never read. */
+  function sendRequest(v, btn) {
+    var phone = normalizeDigits(v.phone).replace(/[^\d+]/g, '');
+    btn.disabled = true;
+    fetch('https://jjdestroanhoubnorlwc.supabase.co/rest/v1/requests', {
+      method: 'POST',
+      headers: { apikey: 'sb_publishable_Z0wr8O0XcK_9B4XvBuQfXA_73ZJTT0W', 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ name: v.name, phone: phone, area: v.location, service: v.service })
+    }).then(function (r) {
+      if (!r.ok) { throw new Error(r.status); }
+      form.reset();
+      setStatus('ok_send', 'ok');
+    }).catch(function () {
+      setStatus('err_send', 'error');
+    }).then(function () { btn.disabled = false; });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     setStatus('', 'ok');
     var v = validate();
     if (!v) { return; }
     var channel = (e.submitter && e.submitter.value) || 'wa';
+    if (channel === 'send') { sendRequest(v, e.submitter); return; }
     if (channel === 'mail') {
       var mail = mailLink(T[lang].mail_subject, buildMessage(v));
       if (!mail) { setStatus('err_mail_cfg', 'error'); return; }
